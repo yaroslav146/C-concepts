@@ -22,6 +22,7 @@
       --green: #10b981;
       --surface-soft: #f1f5f9;
       --surface-hover: #f1f5f9;
+      --logo-ink: #0f172a;
       --article-ink: #334155;
       --strong-ink: #0f172a;
       --subtle-ink: #475569;
@@ -59,6 +60,7 @@
       --green: #34d399;
       --surface-soft: #18202c;
       --surface-hover: #1a2230;
+      --logo-ink: #dd1d23;
       --article-ink: #cbd5e1;
       --strong-ink: #f8fafc;
       --subtle-ink: #94a3b8;
@@ -81,7 +83,7 @@
       --bg: #161310;
       --paper: #1e1a16;
       --sidebar-bg: #1a1613;
-      --ink: #f3eae0;
+      --ink: #f3e0e0;
       --muted: #9e8e7c;
       --line: #322a23;
       --accent: #e69d55;
@@ -92,6 +94,7 @@
       --green: #7eb88a;
       --surface-soft: #28221d;
       --surface-hover: #2b241e;
+      --logo-ink: #dd1d23;
       --article-ink: #d6c8b8;
       --strong-ink: #faf2e8;
       --subtle-ink: #b8a896;
@@ -185,22 +188,29 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      width: 38px;
-      height: 38px;
+      width: 50px;
+      height: 50px;
+      padding: 2px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #ec4899));
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -.04em;
       box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 32%, transparent);
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #ec4899));
+      overflow: hidden;
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    :root[data-theme="light"] .brand-mark img {
+      filter: brightness(0) invert(1);
     }
     .brand-copy { min-width: 0; flex: 1; }
     .brand-title {
       font-weight: 700;
       font-size: 15px;
       letter-spacing: -.02em;
-      color: var(--ink);
+      color: var(--logo-ink);
     }
     .brand-subtitle {
       margin-top: 2px;
@@ -376,33 +386,95 @@
       text-transform: uppercase;
     }
     .theme-options {
+      --theme-track: linear-gradient(120deg, #eee9f6 0%, #dccff6 55%, #c4b0ee 100%);
+      --theme-rim: #c4b0ee;
+      --theme-knob: #fff;
+      --theme-glyph: #6a578f;
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      align-items: center;
+      width: 100%;
+      max-width: 270px;
+      height: 42px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--theme-track);
+      box-shadow: inset 0 0 0 1px var(--theme-rim);
     }
+    :root[data-theme="sepia"] .theme-options {
+      --theme-track: linear-gradient(120deg, #57477751 0%, #c1007a55 55%, #e2a06e51 100%);
+      --theme-rim: #b99551;
+      --theme-knob: #2d253abe;
+      --theme-glyph: #e2a06e;
+    }
+    :root[data-theme="dark"] .theme-options {
+      --theme-track: linear-gradient(120deg, #2d253aa1 0%, #574777c2 55%, #6a578fc3 100%);
+      --theme-rim: #574777;
+      --theme-knob: #1a1a1a;
+      --theme-glyph: #ab8cf0;
+    }
+    .theme-knob {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 0;
+      display: grid;
+      width: calc(33.333% - 3.333px);
+      height: calc(100% - 10px);
+      place-items: center;
+      border: 1px solid var(--theme-rim);
+      border-radius: 999px;
+      background: var(--theme-knob);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+      transform: translateX(0);
+      transition: transform .55s cubic-bezier(.16, 1, .3, 1), background-color .35s ease, border-color .35s ease;
+      pointer-events: none;
+    }
+    :root[data-theme="sepia"] .theme-knob { transform: translateX(100%); }
+    :root[data-theme="dark"] .theme-knob { transform: translateX(200%); }
     .theme-option {
-      min-height: 34px;
-      padding: 6px 4px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--button-bg);
-      color: var(--subtle-ink);
+      position: relative;
+      z-index: 1;
+      display: grid;
+      height: 100%;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--theme-glyph);
       cursor: pointer;
-      font-size: 11.5px;
-      font-weight: 500;
-      transition: all .15s ease;
+      opacity: .72;
+      transition: opacity .25s ease;
     }
-    .theme-option:hover {
-      border-color: var(--accent);
-      color: var(--ink);
+    .theme-option:hover { opacity: 1; }
+    .theme-option[aria-checked="true"] { opacity: 0; }
+    .theme-option:focus-visible {
+      opacity: 1;
+      outline: 2px solid var(--theme-glyph);
+      outline-offset: -2px;
     }
-    .theme-option[aria-checked="true"] {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 650;
+    .theme-option svg,
+    .theme-glyph {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
-    .theme-option .theme-icon { margin-right: 4px; }
+    .theme-glyph { display: none; color: var(--theme-glyph); }
+    :root[data-theme="light"] .theme-glyph[data-for="light"],
+    :root[data-theme="sepia"] .theme-glyph[data-for="sepia"],
+    :root[data-theme="dark"] .theme-glyph[data-for="dark"] { display: block; }
+    .theme-glyph[data-for="light"] { animation: sun-turn 18s linear infinite; }
+    .theme-glyph[data-for="sepia"] { animation: sunset-glow 2.8s ease-in-out infinite; }
+    .theme-glyph[data-for="dark"] { animation: moon-glow 3s ease-in-out infinite; }
+    @keyframes sun-turn { to { rotate: 360deg; } }
+    @keyframes sunset-glow { 50% { filter: drop-shadow(0 0 4px currentColor); transform: scale(1.06); } }
+    @keyframes moon-glow { 50% { filter: drop-shadow(0 0 4px currentColor); } }
 
     /* Collapsed Sidebar */
     .app.sidebar-collapsed .sidebar { padding-right: 10px; padding-left: 10px; }
@@ -788,14 +860,13 @@
 
     @media (max-width: 420px) {
       .crumb { font-size: 11.5px; }
-      .theme-option { font-size: 10.5px; }
-      .theme-option .theme-icon { display: block; margin: 0 0 2px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
         transition: none !important;
+        animation: none !important;
       }
     }
   </style>
@@ -804,7 +875,7 @@
   <div class="app" id="app">
     <aside class="sidebar" id="sidebar" aria-label="Navigace v knize">
       <div class="brand">
-        <div class="brand-mark">C#</div>
+        <div class="brand-mark"><img src="logo red.png" alt="Logo"></div>
         <div class="brand-copy"><div class="brand-title">OAKM#</div><div class="brand-subtitle">Waiting 4 Halfar to approve</div></div>
         <button id="sidebar-toggle" class="brand-toggle" type="button" aria-label="Sbalit nabídku" title="Sbalit nabídku">«</button>
       </div>
@@ -818,9 +889,20 @@
       <section class="sidebar-settings" aria-label="Nastavení vzhledu">
         <h2 class="settings-title">Vzhled</h2>
         <div class="theme-options" role="radiogroup" aria-label="Barevný motiv">
-          <button class="theme-option" type="button" role="radio" data-theme-option="light" aria-checked="false" title="Světlý motiv"><span class="theme-icon" aria-hidden="true">☼</span>Bright</button>
-          <button class="theme-option" type="button" role="radio" data-theme-option="sepia" aria-checked="true" title="Teplý motiv"><span class="theme-icon" aria-hidden="true">◐</span>Warm</button>
-          <button class="theme-option" type="button" role="radio" data-theme-option="dark" aria-checked="false" title="Tmavý motiv"><span class="theme-icon" aria-hidden="true">☾</span>Dark</button>
+          <span class="theme-knob" aria-hidden="true">
+            <svg class="theme-glyph" data-for="light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg>
+            <svg class="theme-glyph" data-for="sepia" viewBox="0 0 24 24"><path d="M7 17a5 5 0 0 1 10 0M2.5 17h19M5.5 20.5h13M12 5.5V8M5.3 9.8l1.6 1.6M18.7 9.8l-1.6 1.6"></path></svg>
+            <svg class="theme-glyph" data-for="dark" viewBox="0 0 24 24"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"></path></svg>
+          </span>
+          <button class="theme-option" type="button" role="radio" data-theme-option="light" aria-checked="false" tabindex="-1" aria-label="Světlý motiv" title="Světlý motiv">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.6-1.6M16.9 7.1l1.8-1.8"></path></svg>
+          </button>
+          <button class="theme-option" type="button" role="radio" data-theme-option="sepia" aria-checked="true" tabindex="0" aria-label="Тема заката" title="Тема заката">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a5 5 0 0 1 10 0M2.5 17h19M5.5 20.5h13M12 5.5V8M5.3 9.8l1.6 1.6M18.7 9.8l-1.6 1.6"></path></svg>
+          </button>
+          <button class="theme-option" type="button" role="radio" data-theme-option="dark" aria-checked="false" tabindex="-1" aria-label="Тёмный мотив" title="Тёмный мотив">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"></path></svg>
+          </button>
         </div>
       </section>
     </aside>
@@ -902,7 +984,9 @@
         const selected = ["light", "sepia", "dark"].includes(theme) ? theme : "light";
         document.documentElement.dataset.theme = selected;
         themeOptions.forEach((option) => {
-          option.setAttribute("aria-checked", String(option.dataset.themeOption === selected));
+          const isSelected = option.dataset.themeOption === selected;
+          option.setAttribute("aria-checked", String(isSelected));
+          option.tabIndex = isSelected ? 0 : -1;
         });
         document.querySelector('meta[name="theme-color"]').content =
           selected === "dark" ? "#0b0e14" : selected === "sepia" ? "#161310" : "#f4f6f9";
@@ -928,6 +1012,25 @@
 
       themeOptions.forEach((option) => {
         option.addEventListener("click", () => setTheme(option.dataset.themeOption));
+        option.addEventListener("keydown", (event) => {
+          const currentIndex = themeOptions.indexOf(option);
+          let nextIndex;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            nextIndex = (currentIndex + 1) % themeOptions.length;
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            nextIndex = (currentIndex - 1 + themeOptions.length) % themeOptions.length;
+          } else if (event.key === "Home") {
+            nextIndex = 0;
+          } else if (event.key === "End") {
+            nextIndex = themeOptions.length - 1;
+          } else {
+            return;
+          }
+          event.preventDefault();
+          const nextOption = themeOptions[nextIndex];
+          setTheme(nextOption.dataset.themeOption);
+          nextOption.focus();
+        });
       });
 
       sidebarToggle.addEventListener("click", () => {
