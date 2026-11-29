@@ -4,6 +4,9 @@
 
 ## Obsah
 
+### 0. Začínáme
+0. [Get started](#0-get-started)
+
 ### 1. Základy jazyka a práce s konzolí
 1. [Vstupy a výstupy](#1-vstupy-a-výstupy)
 2. [Proměnné a datové typy](#2-proměnné-a-datové-typy)
@@ -46,6 +49,26 @@
 35. [Slovník – Dictionary](#35-slovník-dictionary)
 36. [Další datové struktury](#36-další-datové-struktury)
 37. [Genericita a generické metody](#37-genericita-a-generické-metody)
+
+---
+
+# 0. Get started
+
+## Vítej ve své studijní knize C#
+Tenhle projekt je praktický průvodce jazykem C# — od prvního výpisu do konzole až po objektové programování, kolekce a generické metody. Témata jsou rozdělená do krátkých kroků, abys mohl postupovat vlastním tempem a kdykoli se vrátit k tomu, co si chceš zopakovat.
+
+## Co tu najdeš
+- **37 navazujících témat** od základů jazyka až po pokročilejší konstrukce.
+- **Ukázky kódu**, které si můžeš zkopírovat a rovnou upravit.
+- **Vyhledávání a přehledný obsah**, abys rychle našel konkrétní pojem.
+- **Průběh studia**, kde si označíš dokončená témata a uvidíš, jak daleko už jsi.
+- **Tři vzhledy** — světlý, teplý a tmavý — podle toho, co ti vyhovuje.
+
+## Jak z knihy vytěžit maximum
+1. Začni tématem **01 — Vstupy a výstupy** a pokračuj po malých krocích.
+2. Kód nejen čti: zkopíruj ho, změň hodnoty a sleduj, co program udělá.
+3. Když něco nedává smysl, vrať se k příkladu nebo vyhledej pojem v nabídce.
+4. Po dokončení tématu posuň tlačítko na konci kapitoly a sleduj svůj pokrok.
 
 ---
 
