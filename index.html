@@ -196,7 +196,6 @@
     .app.sidebar-collapsed {
       grid-template-columns: 76px minmax(0, 1fr);
     }
-
     /* Sidebar */
     .sidebar {
       position: sticky;
@@ -602,6 +601,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       max-width: 820px;
       margin: 0 auto 24px;
       padding: 16px 4px;
@@ -623,6 +623,19 @@
       background: var(--paper);
       cursor: pointer;
     }
+    .mode-toggle {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .mode-toggle:hover { background: color-mix(in srgb, var(--accent-soft) 72%, var(--accent)); }
 
     /* Article Card */
     .page {
@@ -637,6 +650,192 @@
     }
     .page.chapter-enter {
       animation: chapter-slide-in .64s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .practice-page { max-width: 1080px; }
+    .practice-page h1 { margin-bottom: 18px; }
+    .practice-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .practice-program-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .practice-program-picker label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .practice-select {
+      min-width: 240px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--button-bg);
+      color: var(--ink);
+      font: inherit;
+    }
+    .practice-toolbar-actions { display: flex; gap: 8px; }
+    .practice-action {
+      min-height: 38px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--button-bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .practice-action.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .practice-action:disabled { opacity: .5; cursor: not-allowed; }
+    .practice-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .practice-panel-title {
+      margin: 0 0 9px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .practice-editor-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .practice-editor-heading .practice-panel-title { margin: 0; }
+    .practice-editor-frame {
+      display: flex;
+      height: 330px;
+      min-height: 220px;
+      resize: vertical;
+      overflow: hidden;
+      border: 1px solid #334155;
+      border-radius: 11px;
+      background: var(--code);
+      font: 13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+      tab-size: 4;
+    }
+    .practice-line-numbers {
+      flex: 0 0 44px;
+      margin: 0;
+      padding: 15px 8px 15px 0;
+      overflow: hidden;
+      border-right: 1px solid #334155;
+      color: #64748b;
+      font: inherit;
+      line-height: inherit;
+      text-align: right;
+      user-select: none;
+    }
+    .practice-line-number, .practice-code-line { display: block; min-height: 1.65em; }
+    .practice-line-number.is-current {
+      background: rgba(99, 102, 241, .2);
+      color: #c4b5fd;
+    }
+    .practice-editor-pane { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+    .practice-code-highlight, .practice-editor {
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 15px;
+      border: 0;
+      font: inherit;
+      line-height: inherit;
+      tab-size: 4;
+      white-space: pre;
+      overflow-wrap: normal;
+    }
+    .practice-code-highlight {
+      z-index: 1;
+      overflow: hidden;
+      color: #e2e8f0;
+      pointer-events: none;
+    }
+    .practice-code-highlight code { font: inherit; }
+    .practice-code-line.is-current {
+      min-width: 100%;
+      background: rgba(99, 102, 241, .2);
+      box-shadow: inset 3px 0 var(--accent);
+    }
+    .practice-editor {
+      z-index: 2;
+      resize: none;
+      overflow: auto;
+      outline: none;
+      background: transparent;
+      color: transparent;
+      caret-color: #fff;
+      -webkit-text-fill-color: transparent;
+    }
+    .practice-editor::selection { background: rgba(99, 102, 241, .38); }
+    .practice-state {
+      max-width: 70%;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .practice-state[data-error="true"] { color: #ef6b6b; }
+    .practice-results { display: grid; gap: 12px; }
+    .practice-result-panel {
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-soft);
+    }
+    .practice-result-panel .practice-panel-title { margin-bottom: 8px; }
+    .practice-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .practice-table th, .practice-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .practice-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .practice-table td:last-child {
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+    .practice-output {
+      min-height: 86px;
+      margin: 0;
+      padding: 10px;
+      border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      border-radius: 8px;
+      background: var(--code);
+      color: #e2e8f0;
+      font: 13px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
     @keyframes chapter-slide-in {
       from {
@@ -1204,9 +1403,19 @@
       }
       .sidebar.open { display: flex; }
       main { padding: 0 14px 36px; }
-      .topbar { margin: 0 auto 14px; padding: 12px 2px; }
+      .topbar { margin: 0 auto 14px; padding: 12px 2px; gap: 8px; }
       .menu-button { display: block; }
+      #chapter-count { display: none; }
+      .mode-toggle { margin-left: auto; padding: 7px 9px; font-size: 11.5px; }
+      .crumb#breadcrumb { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .page { padding: 24px 20px; border-radius: 16px; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .practice-program-picker { flex: 1 1 100%; }
+      .practice-select { flex: 1; min-width: 0; }
+      .practice-toolbar-actions { width: 100%; }
+      .practice-toolbar-actions .practice-action { flex: 1; }
+      .practice-state { max-width: 62%; }
+      .practice-editor-frame { height: 290px; }
       .page-actions { flex-wrap: wrap; }
       .complete-button { order: -1; flex: 1 1 100%; width: 100%; }
     }
@@ -1265,8 +1474,10 @@
         <button id="menu-button" class="menu-button" type="button" aria-label="Otevřít obsah" aria-expanded="false">☰</button>
         <div class="crumb" id="breadcrumb">Studijní kniha <span aria-hidden="true">/</span> C#</div>
         <div class="crumb" id="chapter-count">38 témat</div>
+        <button id="mode-toggle" class="mode-toggle" type="button" aria-pressed="false">Praktické ukázky</button>
       </div>
       <div id="book"></div>
+      <div id="practice-view" hidden></div>
     </main>
   </div>
   <div class="chapter-tooltip" id="chapter-tooltip" role="tooltip" aria-hidden="true"></div>
@@ -1276,6 +1487,8 @@
       const sourceName = "mistrove%20zapisy.md";
       const nav = document.getElementById("navigation");
       const book = document.getElementById("book");
+      const practiceView = document.getElementById("practice-view");
+      const modeToggle = document.getElementById("mode-toggle");
       const search = document.getElementById("search");
       const sidebar = document.getElementById("sidebar");
       const app = document.getElementById("app");
@@ -1290,9 +1503,32 @@
       const doneKey = "csharp-book-completed-v1";
       const themeKey = "csharp-book-theme-v1";
       const collapsedKey = "csharp-book-sidebar-collapsed-v1";
+      const practiceExamples = [
+        {
+          title: "Součet dvou čísel",
+          code: `int prvni = 7;
+int druhe = 5;
+int soucet = prvni + druhe;
+Console.WriteLine("Součet: " + soucet);`
+        },
+        {
+          title: "Součet v cyklu for",
+          code: `int soucet = 0;
+for (int cislo = 1; cislo <= 5; cislo++)
+{
+    soucet = soucet + cislo;
+    Console.WriteLine("Po přičtení " + cislo + ": " + soucet);
+}`
+        }
+      ];
       let chapters = [];
       let activeIndex = 0;
       let completed = new Set();
+      let practiceMode = false;
+      let practiceSource = practiceExamples[0].code;
+      let selectedPracticeExample = 0;
+      let practiceExecution = null;
+      let practiceTimer = 0;
       let chapterRevealObserver = null;
       let themeDrag = null;
       let suppressThemeClick = false;
@@ -1595,7 +1831,11 @@
 
       function highlightCode(code) {
         const tokenPattern = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*|\$@"(?:""|[^"])*"|@\$"(?:""|[^"])*"|@"(?:""|[^"])*"|\$"(?:\\.|[^"\\])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b(?:abstract|as|async|await|base|bool|break|byte|case|catch|char|checked|class|const|continue|decimal|default|delegate|do|double|else|enum|event|explicit|extern|false|finally|fixed|float|for|foreach|goto|if|implicit|in|int|interface|internal|is|lock|long|namespace|new|null|object|operator|out|override|params|private|protected|public|readonly|ref|return|sbyte|sealed|short|sizeof|stackalloc|static|string|struct|switch|this|throw|true|try|typeof|uint|ulong|unchecked|unsafe|ushort|using|var|virtual|void|volatile|while)\b)|(\b(?:Console|String|Math|DateTime|TimeSpan|Random|List|Array|Exception|File|Path|Task|IDisposable|IEnumerable|Convert)\b)|(\b\d+(?:\.\d+)?(?:[fFdDmMuUlL]{1,2})?\b)|(\b[A-Za-z_]\w*(?=\s*\())|([=+\-*\/%!?<>|&^~]+)/g;
-        return code.replace(tokenPattern, (token, literal, keyword, type, number, method, operatorToken) => {
+        let output = "";
+        let previousEnd = 0;
+        code.replace(tokenPattern, (token, literal, keyword, type, number, method, operatorToken, offset) => {
+          output += escapeHtml(code.slice(previousEnd, offset));
+          previousEnd = offset + token.length;
           let className = "";
           if (literal) className = /^(?:\/\/|\/\*)/.test(literal) ? "syntax-comment" : "syntax-string";
           else if (keyword) className = "syntax-keyword";
@@ -1603,8 +1843,10 @@
           else if (number) className = "syntax-number";
           else if (method) className = "syntax-method";
           else if (operatorToken) className = "syntax-operator";
-          return className ? `<span class="${className}">${escapeHtml(token)}</span>` : escapeHtml(token);
+          output += className ? `<span class="${className}">${escapeHtml(token)}</span>` : escapeHtml(token);
+          return token;
         });
+        return output + escapeHtml(code.slice(previousEnd));
       }
 
       function inline(text) {
@@ -1958,6 +2200,428 @@
         };
       }
 
+      function tokenizePracticeExpression(source) {
+        const tokens = [];
+        const pattern = /\s*(?:(\d+(?:\.\d+)?)|("(?:\\.|[^"\\])*")|([A-Za-z_]\w*)|(==|!=|<=|>=|&&|\|\||[()+\-*/<>!]))/y;
+        let index = 0;
+        while (index < source.length) {
+          pattern.lastIndex = index;
+          const match = pattern.exec(source);
+          if (!match) throw new Error(`Neznámý zápis ve výrazu „${source}“.`);
+          const [raw, number, string, identifier, operator] = match;
+          tokens.push(number ? { type: "number", value: Number(number) }
+            : string ? { type: "string", value: string }
+              : identifier ? { type: "identifier", value: identifier }
+                : { type: "operator", value: operator });
+          index += raw.length;
+        }
+        return tokens;
+      }
+
+      function evaluatePracticeExpression(source, variables, lineNumber) {
+        const tokens = tokenizePracticeExpression(source.trim());
+        const precedence = { "||": 1, "&&": 2, "==": 3, "!=": 3, "<": 4, "<=": 4, ">": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6 };
+        let position = 0;
+        const fail = (message) => { throw new Error(`Řádek ${lineNumber}: ${message}`); };
+        const parsePrimary = () => {
+          const token = tokens[position++];
+          if (!token) fail("Chybí hodnota ve výrazu.");
+          if (token.type === "number") return token.value;
+          if (token.type === "string") {
+            try { return JSON.parse(token.value); }
+            catch { fail("Textový řetězec má neplatný escape zápis."); }
+          }
+          if (token.type === "identifier") {
+            if (token.value === "true") return true;
+            if (token.value === "false") return false;
+            if (!variables.has(token.value)) fail(`Proměnná „${token.value}“ není definována.`);
+            return variables.get(token.value).value;
+          }
+          if (token.value === "(") {
+            const value = parseExpression(0);
+            if (tokens[position++]?.value !== ")") fail("Chybí uzavírací závorka.");
+            return value;
+          }
+          fail(`Neočekávaná hodnota „${token.value}“.`);
+        };
+        const parseUnary = () => {
+          const token = tokens[position];
+          if (token?.value === "-" || token?.value === "!") {
+            position++;
+            const value = parseUnary();
+            if (token.value === "-" && typeof value === "number") return -value;
+            if (token.value === "!" && typeof value === "boolean") return !value;
+            fail(`Operátor „${token.value}“ nelze použít na tuto hodnotu.`);
+          }
+          return parsePrimary();
+        };
+        const parseExpression = (minimumPrecedence) => {
+          let left = parseUnary();
+          while (position < tokens.length) {
+            const operator = tokens[position].value;
+            const operatorPrecedence = precedence[operator];
+            if (!operatorPrecedence || operatorPrecedence < minimumPrecedence) break;
+            position++;
+            const right = parseExpression(operatorPrecedence + 1);
+            if (operator === "+" && (typeof left === "string" || typeof right === "string")) left = String(left) + String(right);
+            else if (operator === "+" || operator === "-" || operator === "*" || operator === "/") {
+              if (typeof left !== "number" || typeof right !== "number") fail(`Operátor „${operator}“ vyžaduje čísla.`);
+              if (operator === "/" && right === 0) fail("Nelze dělit nulou.");
+              left = operator === "+" ? left + right : operator === "-" ? left - right : operator === "*" ? left * right : left / right;
+            } else if (operator === "==") left = left === right;
+            else if (operator === "!=") left = left !== right;
+            else if (operator === "<") left = left < right;
+            else if (operator === "<=") left = left <= right;
+            else if (operator === ">") left = left > right;
+            else if (operator === ">=") left = left >= right;
+            else if (operator === "&&") left = Boolean(left && right);
+            else if (operator === "||") left = Boolean(left || right);
+          }
+          return left;
+        };
+        const value = parseExpression(0);
+        if (position !== tokens.length) fail(`Neočekávaný operátor „${tokens[position].value}“.`);
+        return value;
+      }
+
+      function parsePracticeAssignment(source, lineNumber) {
+        const match = source.trim().replace(/;$/, "").match(/^(?:(int|double|string|bool|var)\s+)?([A-Za-z_]\w*)\s*=\s*(.+)$/);
+        if (!match) throw new Error(`Řádek ${lineNumber}: podporováno je přiřazení nebo deklarace proměnné.`);
+        return { declaredType: match[1] || null, name: match[2], expression: match[3] };
+      }
+
+      function compilePracticeProgram(source) {
+        const instructions = [];
+        const loopStack = [];
+        source.split(/\r?\n/).forEach((rawLine, index) => {
+          const lineNumber = index + 1;
+          const line = rawLine.trim();
+          if (!line || line.startsWith("//")) return;
+          if (line === "{") return;
+          if (line === "}") {
+            const loop = loopStack.pop();
+            if (!loop) throw new Error(`Řádek ${lineNumber}: neočekávaná uzavírací závorka.`);
+            instructions.push({ type: "loop-end", startIndex: loop.startIndex, lineNumber });
+            instructions[loop.startIndex].endIndex = instructions.length;
+            return;
+          }
+          const forMatch = line.match(/^for\s*\((.*)\)\s*\{?$/);
+          if (forMatch) {
+            const parts = forMatch[1].split(";");
+            if (parts.length !== 3) throw new Error(`Řádek ${lineNumber}: cyklus for musí mít inicializaci, podmínku a krok.`);
+            const updateMatch = parts[2].trim().match(/^([A-Za-z_]\w*)\s*(\+\+|--|\+=|-=)\s*(.*)$/);
+            if (!updateMatch || ((updateMatch[2] === "++" || updateMatch[2] === "--") && updateMatch[3])) {
+              throw new Error(`Řádek ${lineNumber}: nepodporovaný krok cyklu for.`);
+            }
+            const startIndex = instructions.length;
+            instructions.push({
+              type: "loop-start",
+              initializer: parsePracticeAssignment(parts[0], lineNumber),
+              condition: parts[1].trim(),
+              update: { name: updateMatch[1], operator: updateMatch[2], expression: updateMatch[3] },
+              lineNumber,
+              endIndex: null
+            });
+            loopStack.push({ startIndex });
+            return;
+          }
+          if (/^Console\.Write(?:Line)?\s*\(/.test(line)) {
+            const writeMatch = line.match(/^Console\.(WriteLine|Write)\s*\((.*)\)\s*;$/);
+            if (!writeMatch) throw new Error(`Řádek ${lineNumber}: neplatný příkaz Console.WriteLine.`);
+            instructions.push({ type: "write", expression: writeMatch[2].trim(), newline: writeMatch[1] === "WriteLine", lineNumber });
+            return;
+          }
+          if (line.includes("=") && line.endsWith(";")) {
+            instructions.push({ type: "assign", assignment: parsePracticeAssignment(line, lineNumber), lineNumber });
+            return;
+          }
+          throw new Error(`Řádek ${lineNumber}: tento příkaz výukový režim zatím nepodporuje.`);
+        });
+        if (loopStack.length) throw new Error("Některý cyklus for nemá uzavírací závorku.");
+        return instructions;
+      }
+
+      function inferPracticeType(value) {
+        if (typeof value === "string") return "string";
+        if (typeof value === "boolean") return "bool";
+        return Number.isInteger(value) ? "int" : "double";
+      }
+
+      function executePracticeAssignment(execution, assignment, lineNumber) {
+        const value = evaluatePracticeExpression(assignment.expression, execution.variables, lineNumber);
+        const existing = execution.variables.get(assignment.name);
+        if (!assignment.declaredType && !existing) {
+          throw new Error(`Řádek ${lineNumber}: proměnná „${assignment.name}“ ještě není deklarována.`);
+        }
+        const type = assignment.declaredType && assignment.declaredType !== "var"
+          ? assignment.declaredType
+          : existing?.type || inferPracticeType(value);
+        if ((type === "int" && (typeof value !== "number" || !Number.isInteger(value)))
+          || (type === "double" && typeof value !== "number")
+          || (type === "string" && typeof value !== "string")
+          || (type === "bool" && typeof value !== "boolean")) {
+          throw new Error(`Řádek ${lineNumber}: hodnotu nelze přiřadit do proměnné typu ${type}.`);
+        }
+        execution.variables.set(assignment.name, { type, value });
+      }
+
+      function executePracticeUpdate(execution, update, lineNumber) {
+        const variable = execution.variables.get(update.name);
+        if (!variable) throw new Error(`Řádek ${lineNumber}: proměnná „${update.name}“ není definována.`);
+        if (update.operator === "++" || update.operator === "--") {
+          if (typeof variable.value !== "number") throw new Error(`Řádek ${lineNumber}: krok cyklu vyžaduje číselnou proměnnou.`);
+          variable.value += update.operator === "++" ? 1 : -1;
+          return;
+        }
+        const right = evaluatePracticeExpression(update.expression, execution.variables, lineNumber);
+        if (typeof variable.value !== "number" || typeof right !== "number") {
+          throw new Error(`Řádek ${lineNumber}: krok cyklu vyžaduje číselné hodnoty.`);
+        }
+        variable.value += (update.operator === "+=" ? 1 : -1) * right;
+      }
+
+      function createPracticeExecution(source) {
+        return {
+          source,
+          sourceLines: source.split(/\r?\n/),
+          instructions: compilePracticeProgram(source),
+          variables: new Map(),
+          loops: new Set(),
+          output: "",
+          position: 0,
+          currentLine: null,
+          steps: 0,
+          finished: false
+        };
+      }
+
+      function stopPracticePlayback() {
+        if (practiceTimer) window.clearInterval(practiceTimer);
+        practiceTimer = 0;
+        const playButton = document.getElementById("practice-play");
+        if (playButton) playButton.textContent = "Přehrávat";
+      }
+
+      function renderPracticeEditor() {
+        const source = document.getElementById("practice-source");
+        const code = document.getElementById("practice-highlight");
+        const lineNumbers = document.getElementById("practice-line-numbers");
+        if (!source || !code || !lineNumbers) return;
+        const lines = source.value.split(/\r?\n/);
+        const activeLine = practiceExecution?.source === source.value ? practiceExecution.currentLine : null;
+        lineNumbers.innerHTML = lines.map((_, index) =>
+          `<span class="practice-line-number${activeLine === index + 1 ? " is-current" : ""}">${index + 1}</span>`
+        ).join("");
+        code.innerHTML = lines.map((line, index) =>
+          `<span class="practice-code-line${activeLine === index + 1 ? " is-current" : ""}">${highlightCode(line) || "&#8203;"}</span>`
+        ).join("");
+        code.parentElement.scrollTop = source.scrollTop;
+        code.parentElement.scrollLeft = source.scrollLeft;
+        lineNumbers.scrollTop = source.scrollTop;
+      }
+
+      function renderPracticeState(message, isError = false) {
+        const status = document.getElementById("practice-status");
+        if (!status) return;
+        status.textContent = message;
+        status.dataset.error = String(isError);
+        const execution = practiceExecution;
+        document.getElementById("practice-output").textContent = execution?.output || "";
+        const rows = document.getElementById("practice-variables");
+        rows.replaceChildren();
+        execution?.variables.forEach((variable, name) => {
+          const row = document.createElement("tr");
+          for (const value of [name, variable.type, String(variable.value)]) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+          }
+          rows.appendChild(row);
+        });
+        const stepButton = document.getElementById("practice-step");
+        if (stepButton) stepButton.disabled = !execution || execution.finished;
+        const playButton = document.getElementById("practice-play");
+        if (playButton) playButton.disabled = !execution || execution.finished;
+        renderPracticeEditor();
+      }
+
+      function resetPracticeProgram(message = "Připraveno. Klikni na Krok nebo Přehrávat.") {
+        stopPracticePlayback();
+        const source = document.getElementById("practice-source");
+        if (!source) return;
+        try {
+          practiceSource = source.value;
+          practiceExecution = createPracticeExecution(practiceSource);
+          renderPracticeState(message);
+        } catch (error) {
+          practiceExecution = null;
+          renderPracticeState(`Chyba: ${error.message}`, true);
+        }
+      }
+
+      function executePracticeStep() {
+        const source = document.getElementById("practice-source");
+        if (!source) return true;
+        if (!practiceExecution || practiceExecution.source !== source.value) resetPracticeProgram();
+        const execution = practiceExecution;
+        if (!execution || execution.finished) return true;
+        if (execution.steps >= 10000) {
+          execution.finished = true;
+          stopPracticePlayback();
+          renderPracticeState("Zastaveno: program překročil limit 10 000 kroků.", true);
+          return true;
+        }
+        const instruction = execution.instructions[execution.position];
+        if (!instruction) {
+          execution.finished = true;
+          renderPracticeState("Hotovo. Program doběhl do konce.");
+          return true;
+        }
+        execution.currentLine = instruction.lineNumber;
+        execution.steps++;
+        try {
+          if (instruction.type === "assign") {
+            executePracticeAssignment(execution, instruction.assignment, instruction.lineNumber);
+            execution.position++;
+          } else if (instruction.type === "write") {
+            const value = instruction.expression
+              ? evaluatePracticeExpression(instruction.expression, execution.variables, instruction.lineNumber)
+              : "";
+            execution.output += `${String(value)}${instruction.newline ? "\n" : ""}`;
+            execution.position++;
+          } else if (instruction.type === "loop-start") {
+            if (!execution.loops.has(execution.position)) {
+              executePracticeAssignment(execution, instruction.initializer, instruction.lineNumber);
+              execution.loops.add(execution.position);
+            }
+            const condition = evaluatePracticeExpression(instruction.condition, execution.variables, instruction.lineNumber);
+            if (typeof condition !== "boolean") throw new Error(`Řádek ${instruction.lineNumber}: podmínka cyklu musí vracet true nebo false.`);
+            if (condition) execution.position++;
+            else {
+              execution.loops.delete(execution.position);
+              execution.position = instruction.endIndex;
+            }
+          } else if (instruction.type === "loop-end") {
+            const loop = execution.instructions[instruction.startIndex];
+            executePracticeUpdate(execution, loop.update, instruction.lineNumber);
+            execution.position = instruction.startIndex;
+          }
+          if (execution.position >= execution.instructions.length) execution.finished = true;
+          renderPracticeState(execution.finished ? "Hotovo. Program doběhl do konce." : `Proveden krok ${execution.steps}.`);
+        } catch (error) {
+          execution.finished = true;
+          stopPracticePlayback();
+          renderPracticeState(`Chyba: ${error.message}`, true);
+        }
+        return execution.finished;
+      }
+
+      function renderPractice(animateEntry = true) {
+        practiceView.innerHTML = `
+          <section class="page practice-page${animateEntry ? " chapter-enter" : ""}">
+            <h1>Výukový interpret C#</h1>
+            <div class="practice-toolbar">
+              <div class="practice-program-picker">
+                <label for="practice-example">Program</label>
+                <select id="practice-example" class="practice-select">
+                  <option value="-1">Vlastní program</option>
+                  ${practiceExamples.map((example, index) => `<option value="${index}">${example.title}</option>`).join("")}
+                </select>
+              </div>
+              <div class="practice-toolbar-actions">
+                <button id="practice-step" class="practice-action" type="button">Krok</button>
+                <button id="practice-play" class="practice-action primary" type="button">Přehrávat</button>
+                <button id="practice-reset" class="practice-action" type="button">Resetovat</button>
+              </div>
+            </div>
+            <div class="practice-grid">
+              <section class="practice-code-panel">
+                <div class="practice-editor-heading">
+                  <h2 class="practice-panel-title">Kód programu</h2>
+                  <div id="practice-status" class="practice-state" role="status" aria-live="polite"></div>
+                </div>
+                <div class="practice-editor-frame">
+                  <pre id="practice-line-numbers" class="practice-line-numbers" aria-hidden="true"></pre>
+                  <div class="practice-editor-pane">
+                    <pre class="practice-code-highlight" aria-hidden="true"><code id="practice-highlight"></code></pre>
+                    <textarea id="practice-source" class="practice-editor" spellcheck="false" wrap="off" aria-label="Kód programu"></textarea>
+                  </div>
+                </div>
+              </section>
+              <section class="practice-results">
+                <div class="practice-result-panel">
+                  <h2 class="practice-panel-title">Výstup programu</h2>
+                  <pre id="practice-output" class="practice-output"></pre>
+                </div>
+                <div class="practice-result-panel">
+                  <h2 class="practice-panel-title">Proměnné</h2>
+                  <table class="practice-table">
+                    <thead><tr><th>Název</th><th>Typ</th><th>Hodnota</th></tr></thead>
+                    <tbody id="practice-variables"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>`;
+        const source = document.getElementById("practice-source");
+        const exampleSelect = document.getElementById("practice-example");
+        source.value = practiceSource;
+        exampleSelect.value = String(selectedPracticeExample);
+        source.addEventListener("input", () => {
+          practiceSource = source.value;
+          selectedPracticeExample = practiceExamples.findIndex((example) => example.code === practiceSource);
+          exampleSelect.value = String(selectedPracticeExample);
+          renderPracticeEditor();
+        });
+        source.addEventListener("scroll", renderPracticeEditor);
+        exampleSelect.addEventListener("change", (event) => {
+          selectedPracticeExample = Number(event.target.value);
+          if (selectedPracticeExample < 0) return;
+          practiceSource = practiceExamples[selectedPracticeExample].code;
+          source.value = practiceSource;
+          resetPracticeProgram();
+        });
+        document.getElementById("practice-step").addEventListener("click", () => {
+          stopPracticePlayback();
+          executePracticeStep();
+        });
+        document.getElementById("practice-play").addEventListener("click", () => {
+          if (practiceTimer) {
+            stopPracticePlayback();
+            return;
+          }
+          if (!practiceExecution || practiceExecution.source !== document.getElementById("practice-source").value) resetPracticeProgram();
+          if (!practiceExecution || practiceExecution.finished) return;
+          document.getElementById("practice-play").textContent = "Pozastavit";
+          practiceTimer = window.setInterval(() => {
+            if (executePracticeStep()) stopPracticePlayback();
+          }, 650);
+        });
+        document.getElementById("practice-reset").addEventListener("click", () => resetPracticeProgram("Program je resetovaný."));
+        resetPracticeProgram();
+      }
+
+      function setPracticeMode(enabled) {
+        if (practiceMode === enabled) return;
+        practiceMode = enabled;
+        book.hidden = enabled;
+        practiceView.hidden = !enabled;
+        modeToggle.textContent = enabled ? "Zpět do kapitol" : "Praktické ukázky";
+        modeToggle.setAttribute("aria-pressed", String(enabled));
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        if (enabled) {
+          welcomeGradientCleanup?.();
+          welcomeGradientCleanup = null;
+          document.getElementById("breadcrumb").textContent = "Praktické ukázky / C#";
+          document.getElementById("chapter-count").textContent = "Výukový režim";
+          renderPractice(true);
+        } else {
+          stopPracticePlayback();
+          practiceView.innerHTML = "";
+          renderChapter(true);
+        }
+      }
+
       function renderChapter(animateEntry = false) {
         welcomeGradientCleanup?.();
         welcomeGradientCleanup = null;
@@ -1981,6 +2645,7 @@
               </button>
             </div>
           </section>` : "";
+        document.getElementById("chapter-count").textContent = formatTopicCount(chapters.length);
         document.getElementById("breadcrumb").innerHTML = `${escapeHtml(chapter.group)} <span aria-hidden="true">/</span> ${topicLabel}`;
         book.innerHTML = `
           <article class="page${animateEntry ? " chapter-enter" : ""}">
@@ -2245,6 +2910,15 @@
 
       function selectChapter(index) {
         if (index < 0 || index >= chapters.length) return;
+        if (practiceMode) {
+          practiceMode = false;
+          stopPracticePlayback();
+          practiceView.hidden = true;
+          practiceView.innerHTML = "";
+          book.hidden = false;
+          modeToggle.textContent = "Praktické ukázky";
+          modeToggle.setAttribute("aria-pressed", "false");
+        }
         activeIndex = index;
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
         renderNavigation();
@@ -2272,6 +2946,7 @@
       }
 
       search.addEventListener("input", renderNavigation);
+      modeToggle.addEventListener("click", () => setPracticeMode(!practiceMode));
       document.getElementById("menu-button").addEventListener("click", () => {
         const isOpen = sidebar.classList.toggle("open");
         document.getElementById("menu-button").setAttribute("aria-expanded", String(isOpen));
