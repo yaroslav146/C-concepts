@@ -1164,6 +1164,18 @@
     .kralik { display: block; width: 100%; max-height: 160px; height: auto; object-fit: contain; }
 
     /* Responsive */
+    @media (min-width: 2200px) {
+      body { zoom: 1.15; }
+    }
+
+    @media (min-width: 2400px) {
+      body { zoom: 1.25; }
+    }
+
+    @media (min-width: 2560px) {
+      body { zoom: 1.333; }
+    }
+
     @media (max-width: 820px) {
       .app { grid-template-columns: 1fr; }
       .app.sidebar-collapsed { grid-template-columns: 1fr; }
