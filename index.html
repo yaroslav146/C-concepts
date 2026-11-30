@@ -1608,16 +1608,20 @@
       }
 
       function inline(text) {
+        const codeSpans = [];
         let out = escapeHtml(text);
         out = out.replace(/\\\|/g, "|");
-        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/`([^`]+)`/g, (_, code) => {
+          const index = codeSpans.push(`<code>${code}</code>`) - 1;
+          return `\u0000${index}\u0000`;
+        });
         out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
         out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
         out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
           const safeHref = href.startsWith("#") || /^https?:\/\//i.test(href) ? href : "#";
           return `<a href="${safeHref}">${label}</a>`;
         });
-        return out;
+        return out.replace(/\u0000(\d+)\u0000/g, (_, index) => codeSpans[Number(index)]);
       }
 
       function renderMarkdown(markdown) {

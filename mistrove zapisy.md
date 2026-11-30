@@ -81,6 +81,17 @@ Tenhle projekt je praktický průvodce jazykem C# — od prvního výpisu do kon
 - **Překlad kódu** – převod zdrojového kódu na strojový (kompilace nebo interpretace).
 - **IDE** – vývojové prostředí s nástroji pro tvorbu programu.
 
+| Symbol | Název | Význam v syntaxi jazyka C# |
+|---|---|---|
+| `;` | **středník** | **Ukončení příkazu (řádku s příkazem)** |
+| `()` | **kulatá závorka** | Označuje začátek a konec parametrů volané funkce |
+| `{ }` | **složená závorka** | Označuje začátek a konec vícerádkového bloku kódu (může být vázán k příkazu) |
+| `""` | **dvojitá uvozovka** | Označuje začátek a konec textu (textového řetězce) |
+| `.` | **tečka** | Zápis desetinného čísla a výběr funkce, vlastnosti objektu |
+| `,` | **čárka** | Oddělení parametrů a zápis desetinného čísla v konzoli |
+| `//` | **lomítko** | Označuje počátek jednořádkového komentáře |
+| `/* */` | **lomítko hvězdička** | Označuje počátek a konec víceřádkového komentáře v kódu |
+
 ## Základní konzolové příkazy
 
 ```csharp
