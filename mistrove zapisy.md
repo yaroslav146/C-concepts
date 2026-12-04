@@ -129,7 +129,7 @@ Console.WriteLine($"Ahoj {jmeno}!");
 ```
 
 > **Pozor:** C# rozlišuje velká a malá písmena. Piš `Console.WriteLine`, ne `console.writeline`. Příkaz ukonči středníkem. Bez `$` se `{jmeno}` vypíše doslova.
-Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/arithmetic-operators).
+Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/tokens/interpolated).
 
 ---
 
@@ -190,6 +190,7 @@ int pocet = Convert.ToInt32(text);
 | `double d = cele;` | automatický převod `int` → `double` |
 | `(int)7.9` | `7` – desetinná část se odsekne směrem k nule |
 | `Math.Round(7.9)` | `8` – zaokrouhlení |
+| `Math.Round(7.5)` / `Math.Round(6.5)` | `8` / `6` – přesná polovina se zaokrouhlí k sudému |
 | `Convert.ToInt32(7.9)` | `8` – zaokrouhlení |
 | `vek.ToString()` | převede hodnotu na text |
 
@@ -198,6 +199,8 @@ int pocet = Convert.ToInt32(text);
 ```csharp
 Math.Round(cislo, MidpointRounding.AwayFromZero);
 ```
+
+Například `Math.Round(6.5, MidpointRounding.AwayFromZero)` vrátí `7`.
 
 > **Časté chyby:** `Console.ReadLine()` není číslo, musí se převést. `char` používá apostrofy (`'A'`), `string` uvozovky (`"A"`). `"5" + 5` vytvoří text `"55"`, nikoli součet. `decimal cena = 19.90;` je chyba – správně `19.90m`.
 
@@ -276,6 +279,8 @@ Metody `Pow`, `Sqrt`, `Floor` a `Ceiling` vracejí `double`.
 Formátování mění pouze výpis, nikoli hodnotu proměnné.
 
 > **Pozor:** `^` není mocnina. Pro mocninu použij `Math.Pow(x, 2)` nebo `x * x`. Záměna `x += 5` a `x =+ 5` je častá chyba; druhý zápis přiřadí kladnou pětku.
+
+U celočíselného dělení nulou vznikne `DivideByZeroException`; u `double` může výsledek být nekonečno (`∞`) nebo `NaN`. Zbytek záporného čísla může být záporný, např. `-7 % 3` je `-1`.
 
 Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/arithmetic-operators).
 
@@ -382,10 +387,11 @@ string obdobi = mesic switch
 };
 ```
 
+Switch výraz je dostupný od C# 8; vzor `or` použitý v ukázce je dostupný od C# 9. Hodnoty v `case` musí být konstantní a nesmí se opakovat.
+
 > **Pozor:** V běžném `switch` se píše `case 1:` (dvojtečka), ve switch výrazu se větve oddělují čárkami. Nezapomeň na středník za ukončovací závorkou switch výrazu.
 
 Více informací: [Microsoft Learn (if, switch)](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/statements/selection-statements), [Microsoft Learn (switch)](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/switch-expression).
-Více informací: [Microsoft Learn]().
 
 ---
 
@@ -431,6 +437,8 @@ for (int i = 1; i <= 100; i++)
         pocet++;
 }
 ```
+
+Průměr vypočítej desetinně a děl jen počtem skutečně započítaných hodnot: `double prumer = (double)soucet / pocetHodnot;`. Před dělením ověř, že `pocetHodnot` není nula.
 
 ## Vnořené cykly
 Vnitřní cyklus proběhne celý při každém průchodu vnějšího. Vnější cyklus obvykle řídí řádky, vnitřní sloupce.
@@ -503,6 +511,18 @@ else
 
 `TryParse` vrátí `true` nebo `false`; převedenou hodnotu uloží do proměnné za `out`. Při neúspěchu program nespadne.
 
+Pokud se má uživatel pokusit znovu, opakuj načítání, dokud se převod nepodaří:
+
+```csharp
+int vek;
+string vstup;
+do
+{
+    Console.Write("Zadejte věk: ");
+    vstup = Console.ReadLine();
+} while (!int.TryParse(vstup, out vek));
+```
+
 > **Nekonečný cyklus:** Pokud se v těle nemění proměnná, která ovlivňuje podmínku, cyklus nemusí skončit. Pozor také na `continue` umístěné před zvýšení řídicí proměnné.
 
 Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/statements/iteration-statements).
@@ -555,16 +575,16 @@ Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/api
 ## Syntaxe a použití
 
 ```csharp
+double obvod = ObvodKruhu(2.5); // 2.5 je argument
+Console.WriteLine($"Obvod: {obvod:F2}");
+
 static double ObvodKruhu(double r)
 {
     return 2 * Math.PI * r;
 }
-
-double obvod = ObvodKruhu(2.5); // 2.5 je argument
-Console.WriteLine($"Obvod: {obvod:F2}");
 ```
 
-Funkci lze volat ve výrazu, podmínce, výpisu nebo přiřazení.
+V programu s příkazy nejvyšší úrovně zapisuj lokální funkce až za hlavní příkazy. Funkci lze volat ve výrazu, podmínce, výpisu nebo přiřazení.
 
 ```csharp
 static int Vetsi(int a, int b)
@@ -607,15 +627,15 @@ Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csh
 **Procedura** provede činnost, ale nevrací hodnotu. Její návratový typ je `void`.
 
 ```csharp
+VypisNadpis("Rozvrh hodin");
+
 static void VypisNadpis(string text)
 {
     Console.WriteLine("=== " + text + " ===");
 }
-
-VypisNadpis("Rozvrh hodin");
 ```
 
-Proceduru lze předčasně ukončit příkazem `return;` bez hodnoty.
+V programu s příkazy nejvyšší úrovně zapisuj lokální procedury až za hlavní příkazy. Proceduru lze předčasně ukončit příkazem `return;` bez hodnoty.
 
 ## Předání parametru
 
@@ -655,16 +675,16 @@ Každému parametru `out` musí procedura přiřadit hodnotu.
 Parametr s výchozí hodnotou lze při volání vynechat. Volitelné parametry musí být až za povinnými.
 
 ```csharp
+VykresliCaru();       // 20 pomlček
+VykresliCaru(5);      // 5 pomlček
+VykresliCaru(5, '*'); // 5 hvězdiček
+
 static void VykresliCaru(int delka = 20, char znak = '-')
 {
     for (int i = 0; i < delka; i++)
         Console.Write(znak);
     Console.WriteLine();
 }
-
-VykresliCaru();       // 20 pomlček
-VykresliCaru(5);      // 5 pomlček
-VykresliCaru(5, '*'); // 5 hvězdiček
 ```
 
 > **Pozor:** `ref` a `out` musí být v hlavičce i při volání. Proměnná pro `ref` musí být předem inicializovaná. Procedura `void` nic nevrací, její výsledek nelze uložit do proměnné.
@@ -743,6 +763,8 @@ string vysledek = sb.ToString();
 
 > **Pozor:** `text.ToUpper();` samo o sobě text nezmění – ulož `text = text.ToUpper();`. Index posledního znaku je `Length - 1`. U `Substring(start, delka)` je druhý parametr délka, nikoli koncový index. Rozlišuj `'a'` a `"a"`.
 
+Při hledání jednoho znaku použij `IndexOf('c')`; varianta `IndexOf("c")` hledá text a může se řídit jazykovými pravidly porovnávání (v češtině může výsledek ovlivnit spojení `ch`).
+
 Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/strings/).
 
 ---
@@ -798,6 +820,15 @@ int max = cisla[0];
 for (int i = 1; i < cisla.Length; i++)
     if (cisla[i] > max)
         max = cisla[i];
+```
+
+Minimum najdeš obdobně, jen porovnáváš operátorem `<`:
+
+```csharp
+int min = cisla[0]; // pole musí obsahovat alespoň jeden prvek
+for (int i = 1; i < cisla.Length; i++)
+    if (cisla[i] < min)
+        min = cisla[i];
 ```
 
 **Lineární hledání:**
@@ -1019,16 +1050,16 @@ Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csh
 ## Deklarace a použití
 
 ```csharp
+Bod a = new Bod();
+a.X = 3;
+a.Y = 4;
+Console.WriteLine($"[{a.X}; {a.Y}]");
+
 struct Bod
 {
     public double X;
     public double Y;
 }
-
-Bod a = new Bod();
-a.X = 3;
-a.Y = 4;
-Console.WriteLine($"[{a.X}; {a.Y}]");
 ```
 
 V programu s příkazy nejvyšší úrovně se deklarace `struct` píše až za hlavní kód a lokální funkce.
@@ -1049,8 +1080,13 @@ static Bod Posun(Bod p, double o)
 ## Pole struktur
 
 ```csharp
-Zbozi[] kosik = new Zbozi[3];
-kosik[0].Nazev = "Sešit";
+Zbozi[] kosik =
+{
+    new Zbozi { Nazev = "Sešit" },
+    new Zbozi { Nazev = "Propiska" }
+};
+foreach (Zbozi z in kosik)
+    Console.WriteLine(z.Nazev);
 
 struct Zbozi
 {
@@ -1089,12 +1125,36 @@ enum Den
 }
 ```
 
-- Standardní číselné hodnoty začínají od 0; první lze nastavit ručně.
-- Převod na číslo: `(int)Den.Patek`.
-- Převod čísla na výčet: `(Den)6`.
-- Převod na text: `den.ToString()`.
-- Ověření platnosti: `Enum.IsDefined(typeof(Den), 9)`.
-- S výčtem lze pracovat v `switch`.
+- Standardní číselné hodnoty začínají od 0 a další členy se automaticky zvyšují o 1; první lze nastavit ručně.
+
+```csharp
+int cislo = (int)Den.Patek;
+Console.WriteLine(cislo);                         // 5
+
+Den den = (Den)6;
+Console.WriteLine(den);                           // Sobota
+Console.WriteLine(den.ToString());                // Sobota
+
+bool platny = Enum.IsDefined(typeof(Den), 9);
+Console.WriteLine(platny);                        // False
+```
+
+Přetypování `(Den)6` převede číslo na odpovídající člen výčtu. Pokud číslo žádnému členu neodpovídá, samotné přetypování přesto projde; `Enum.IsDefined(typeof(Den), 9)` proto vrátí `false`.
+
+S výčtem lze pracovat také v příkazu `switch`:
+
+```csharp
+switch (den)
+{
+    case Den.Sobota:
+    case Den.Nedele:
+        Console.WriteLine("Víkend");
+        break;
+    default:
+        Console.WriteLine("Pracovní den");
+        break;
+}
+```
 
 > **Pozor:** Přetypování čísla na enum samo nekontroluje, zda člen existuje. Použij `Enum.IsDefined`. Při převodu enum → int je nutné explicitní přetypování.
 
@@ -1147,6 +1207,8 @@ if (datum.DayOfWeek == DayOfWeek.Saturday ||
     Console.WriteLine("Je víkend!");
 }
 ```
+
+V `DayOfWeek` začíná týden nedělí; `DayOfWeek.ToString()` vypisuje anglický název.
 
 ## TimeSpan – rozdíl dat
 
@@ -1307,6 +1369,8 @@ static void Vylepsi(Auto auto, int oKolik)
     auto.MaxRychlost += oKolik;
 }
 ```
+
+Metoda může také vrátit referenci na objekt (například nalezený prvek pole); po přiřazení vrácené hodnoty proměnná odkazuje na tentýž objekt, ne na jeho kopii.
 
 | Vlastnost | `class` | `struct` |
 |---|---|---|
@@ -1503,6 +1567,8 @@ Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csh
 - Jakmile napíšeš vlastní konstruktor, automatický výchozí konstruktor zmizí.
 
 ```csharp
+Osoba eva = new Osoba("Eva", 17);
+
 class Osoba
 {
     public string Jmeno { get; set; }
@@ -1514,8 +1580,6 @@ class Osoba
         Vek = vek;
     }
 }
-
-Osoba eva = new Osoba("Eva", 17);
 ```
 
 ## Klíčové slovo this
@@ -1673,6 +1737,8 @@ Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csh
 - **Statická třída** nemůže mít instance a obsahuje pouze statické členy.
 
 ```csharp
+int vysledek = Kalkulacka.Vetsi(7, 12);
+
 class Kalkulacka
 {
     public static int Vetsi(int a, int b)
@@ -1680,8 +1746,6 @@ class Kalkulacka
         return a > b ? a : b;
     }
 }
-
-int vysledek = Kalkulacka.Vetsi(7, 12);
 ```
 
 ## Statická třída
@@ -1808,6 +1872,19 @@ Třída se kreslí jako obdélník se třemi částmi: název, datové členy a 
 
 V UML se typ píše za název a dvojtečku: `cena : decimal`. V C# se typ píše před název: `decimal cena;`. Návratový typ metody je v UML za závorkou.
 
+Příklad zápisu třídy v UML:
+
+```text
+Zak
+-------------------------
+- _jmeno : string
++ Zak(jmeno : string)
++ Jmeno : string {get}
++ Prumer() : double
+```
+
+Značka `+` označuje veřejný člen, `-` soukromý; konstruktor nemá návratový typ. Například `+ Prumer() : double` odpovídá v C# `public double Prumer()`.
+
 ## Návrh tříd ze zadání
 1. Podstatná jména jsou kandidáti na třídy a datové členy.
 2. Slovesa jsou kandidáti na metody.
@@ -1901,6 +1978,10 @@ Více informací: [Microsoft Learn](https://learn.microsoft.com/cs-cz/dotnet/csh
 - `new` – potomek metodu předka skryje, nikoli přepíše.
 
 ```csharp
+Nastroj[] kapela = { new Kytara(), new Buben() };
+foreach (Nastroj n in kapela)
+    Console.WriteLine(n.Zahraj()); // podle skutečného objektu
+
 class Nastroj
 {
     public virtual string Zahraj() { return "..."; }
@@ -1915,10 +1996,6 @@ class Buben : Nastroj
 {
     public override string Zahraj() { return "bum bum"; }
 }
-
-Nastroj[] kapela = { new Kytara(), new Buben() };
-foreach (Nastroj n in kapela)
-    Console.WriteLine(n.Zahraj()); // podle skutečného objektu
 ```
 
 ## Operátory is a as
@@ -1971,7 +2048,30 @@ class Vektor
     {
         return new Vektor(a.X + b.X, a.Y + b.Y);
     }
+
+    public static Vektor operator -(Vektor a, Vektor b)
+    {
+        return new Vektor(a.X - b.X, a.Y - b.Y);
+    }
+
+    public static Vektor operator *(Vektor v, double k)
+    {
+        return new Vektor(v.X * k, v.Y * k);
+    }
 }
+```
+
+Pokud mají `==` a `!=` porovnávat obsah objektů, definuj je v páru a přepiš také `Equals()` a `GetHashCode()`; následující členy patří dovnitř třídy `Vektor`:
+
+```csharp
+public static bool operator ==(Vektor? a, Vektor? b) =>
+    ReferenceEquals(a, b) ||
+    (a is not null && b is not null && a.X == b.X && a.Y == b.Y);
+
+public static bool operator !=(Vektor? a, Vektor? b) => !(a == b);
+
+public override bool Equals(object? obj) => obj is Vektor v && this == v;
+public override int GetHashCode() => HashCode.Combine(X, Y);
 ```
 
 Přetížení má smysl, když je význam operátoru přirozený (např. sčítání vektorů). Nemá smysl používat `+` pro nesouvisející operaci.
@@ -2211,6 +2311,8 @@ Dictionary<string, decimal> cenik = new Dictionary<string, decimal>
 
 První typový parametr je typ klíče, druhý typ hodnoty.
 
+Při výpočtech s cenami použij `decimal`, např. `decimal celkem = cenik["rohlík"] * 2 + cenik["mléko"];`.
+
 ## Metody a vlastnosti
 
 | Zápis | Význam |
@@ -2224,6 +2326,13 @@ První typový parametr je typ klíče, druhý typ hodnoty.
 | `Count` | počet dvojic |
 | `Keys`, `Values` | kolekce klíčů / hodnot |
 | `ContainsValue(hodnota)` | ověří, zda se hodnota vyskytuje (prochází dvojice) |
+
+Bezpečné načtení hodnoty podle klíče:
+
+```csharp
+if (cenik.TryGetValue("rohlík", out decimal cena))
+    Console.WriteLine($"{cena:F2} Kč");
+```
 
 ## Procházení slovníku
 
@@ -2388,6 +2497,9 @@ Volání lze zapsat s typem (`VypisPole<int>(cisla)`) nebo ho překladač obvykl
 ## Generická třída
 
 ```csharp
+Krabice<int> kostka = new Krabice<int>(6);
+Krabice<string> darek = new Krabice<string>("plyšový medvěd");
+
 class Krabice<T>
 {
     public T Obsah { get; set; }
@@ -2397,9 +2509,6 @@ class Krabice<T>
         Obsah = obsah;
     }
 }
-
-Krabice<int> kostka = new Krabice<int>(6);
-Krabice<string> darek = new Krabice<string>("plyšový medvěd");
 ```
 
 Třída může mít více typových parametrů: `Dvojice<T1, T2>`. Typ objektu se určí při vytvoření. `default(T)` vrátí výchozí hodnotu daného typu.
